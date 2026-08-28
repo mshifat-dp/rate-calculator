@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Freelance Rate Calculator 2026 — what should you charge?</title>
+<meta name="description" content="A free calculator that works backwards from your real costs and billable hours to the hourly rate you should actually be charging. 10 currencies, no signup, no email, works offline.">
+<meta property="og:title" content="Free Freelance Rate Calculator 2026">
+<meta property="og:description" content="Stop guessing what to charge. Work backwards from the life you need to fund.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="MShifat">
+<meta name="description" content="Work out your true minimum hourly rate, price projects with confidence, and compare retainers against project work. 50 currencies. Built by MShifat.">
+<meta name="copyright" content="© MShifat — single-user licence, not for resale or redistribution">
+<meta property="og:title" content="Freelance Rate Calculator 2026">
+<meta property="og:description" content="Price like a business, not like a desperate applicant.">
+<meta property="og:type" content="website">
+<!--
+  Freelance Rate Calculator 2026
+  Built by MShifat.
+
+  Single-user licence. You may use and modify this file for your own freelance
+  business. You may not resell, redistribute, or republish it — whole or in
+  part, modified or unmodified — as your own product.
+
+  If this tool made you money, the fair thing is to send people to the source
+  rather than pass the file along.
+-->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230b1220'/><text y='72' x='50' text-anchor='middle' font-size='58' font-family='system-ui,sans-serif' font-weight='700' fill='%2338bdf8'>$</text></svg>">
+<style>
+:root{
+  --ink:#0b1220; --ink2:#131c2e; --line:#22304a; --line2:#2e3f5e;
+  --txt:#e8eef8; --mut:#8ea0bd; --dim:#5d6f8e;
+  --acc:#38bdf8; --acc2:#f59e0b; --ok:#34d399; --bad:#fb7185;
+  --in:#fde68a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--ink);color:var(--txt);
+  font:15px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-variant-numeric:tabular-nums;
+}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px 100px}
+
+header{border-bottom:1px solid var(--line);background:linear-gradient(180deg,#0e1729,#0b1220)}
+.hd{max-width:1180px;margin:0 auto;padding:24px 20px 18px;display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between}
+h1{font-size:26px;letter-spacing:-.5px;font-weight:800}
+h1 span{color:var(--acc)}
+.tag{color:var(--mut);font-size:14px;margin-top:5px;font-style:italic}
+.hbtns{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+/* currency bar */
+.curbar{border-top:1px solid var(--line);background:#0d1626}
+.cb2{max-width:1180px;margin:0 auto;padding:10px 20px;display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:13px}
+.cb2 .lb{color:var(--dim);font-size:11.5px;letter-spacing:.6px;text-transform:uppercase;font-weight:700}
+.seg{display:flex;border:1px solid var(--line2);border-radius:8px;overflow:hidden}
+.seg button{background:#0c1424;border:0;color:var(--mut);font:600 12.5px inherit;padding:7px 13px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--line2)}
+.seg button.on{background:var(--acc);color:#04202e}
+.fxbox{display:flex;align-items:center;gap:7px}
+.fxbox.off{opacity:.35;pointer-events:none}
+
+nav{position:sticky;top:0;z-index:60;background:rgba(11,18,32,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.tabs{max-width:1180px;margin:0 auto;padding:0 20px;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{padding:14px 16px;font-size:13.5px;font-weight:600;color:var(--mut);border:0;background:0;cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent}
+.tab:hover{color:var(--txt)}
+.tab.on{color:var(--acc);border-bottom-color:var(--acc)}
+
+.panel{display:none;padding-top:26px;animation:f .18s ease}
+.panel.on{display:block}
+@keyframes f{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:1fr 1fr}
+.g3{grid-template-columns:2fr 1fr}
+@media(max-width:900px){.g2,.g3{grid-template-columns:1fr}}
+
+.card{background:var(--ink2);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.card>h3{font-size:12px;letter-spacing:.9px;text-transform:uppercase;font-weight:700;padding:13px 16px;background:#182338;border-bottom:1px solid var(--line);color:#b9cbe6}
+.card>h3 small{float:right;text-transform:none;letter-spacing:0;font-weight:500;color:var(--dim);font-size:11px}
+.cb{padding:14px 16px}
+
+.row{display:flex;align-items:center;gap:12px;padding:7px 0;border-bottom:1px dashed #1d283d}
+.row:last-child{border-bottom:0}
+.row label{flex:1;font-size:13.5px;color:#c3d2e8;min-width:0}
+.hint{display:block;font-size:11.5px;color:var(--dim);font-style:italic;margin-top:1px}
+.row .val{font-weight:700;font-size:14px;text-align:right;min-width:92px}
+
+input[type=text],input[type=number],select{
+  background:#0c1424;border:1px solid var(--line2);color:var(--in);
+  font:600 14px/1 inherit;font-variant-numeric:tabular-nums;
+  padding:8px 10px;border-radius:7px;width:112px;text-align:right;outline:0}
+input[type=text]{text-align:left;color:var(--txt)}
+select{width:auto;text-align:left;color:var(--txt);cursor:pointer;max-width:100%}
+input:focus,select:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(56,189,248,.14)}
+input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+input[type=number]{-moz-appearance:textfield}
+.wide{width:100%!important}
+select.fxsel{width:auto;font-size:12.5px;padding:6px 8px}
+
+.heros{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:620px){.heros{grid-template-columns:1fr}}
+.hero{border-radius:12px;padding:18px 20px;border:1px solid}
+.hero.min{background:linear-gradient(160deg,#062e26,#04211c);border-color:#0f5f4c}
+.hero.tgt{background:linear-gradient(160deg,#3a2606,#2a1b04);border-color:#8a5a09}
+.hero .k{font-size:11px;letter-spacing:1.1px;text-transform:uppercase;font-weight:700;color:#9fb6cd}
+.hero.tgt .k{color:#e0bf8a}
+.hero .n{font-size:40px;font-weight:800;letter-spacing:-1.5px;line-height:1.1;margin:6px 0 2px}
+.hero.min .n{color:var(--ok)} .hero.tgt .n{color:#fbbf24}
+.hero .n em{font-size:16px;font-style:normal;font-weight:600;color:var(--mut)}
+.hero .loc{font-size:13px;color:var(--mut);font-weight:600;min-height:18px}
+.hero .brk{margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.09);display:flex;gap:16px;flex-wrap:wrap}
+.hero .brk div{font-size:11px;color:var(--dim)}
+.hero .brk b{display:block;font-size:14px;color:#d8e4f4;font-weight:700}
+
+.callout{border-radius:10px;padding:14px 16px;font-size:13.5px;line-height:1.6;border:1px solid}
+.callout.warn{background:#2b1206;border-color:#7c3a10;color:#fcd9b6}
+.callout.good{background:#062a22;border-color:#0f5f4c;color:#b6f0dd}
+.callout b{color:#fff}
+
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:right;font-size:10.5px;letter-spacing:.7px;text-transform:uppercase;color:var(--dim);font-weight:700;padding:8px 8px;border-bottom:1px solid var(--line2)}
+th:first-child{text-align:left}
+td{padding:5px 8px;border-bottom:1px dashed #1d283d;text-align:right}
+td:first-child{text-align:left}
+tr:last-child td{border-bottom:0}
+tfoot td{border-top:1px solid var(--line2);border-bottom:0;font-weight:800;padding-top:10px;color:#fff}
+td input{width:88px;padding:6px 8px}
+td input.nm{width:100%;text-align:left}
+.mut{color:var(--mut);font-weight:500}
+.hide{display:none!important}
+
+button.b{background:#1c2942;border:1px solid var(--line2);color:#cfe0f5;font:600 13px inherit;padding:8px 14px;border-radius:8px;cursor:pointer}
+button.b:hover{background:#243553;border-color:#3d5480}
+button.b.p{background:var(--acc);border-color:var(--acc);color:#04202e}
+button.b.p:hover{background:#5fcbfa}
+button.b.sm{padding:5px 10px;font-size:12px}
+button.b.dn{background:#2b1220;border-color:#5f2440;color:#f9a8c4}
+.x{background:0;border:0;color:#4d5f7e;cursor:pointer;font-size:17px;line-height:1;padding:0 4px}
+.x:hover{color:var(--bad)}
+
+.bar{height:7px;border-radius:4px;background:#16213a;overflow:hidden;margin-top:5px}
+.bar i{display:block;height:100%;border-radius:4px;transition:width .35s ease}
+
+#card-print{background:#fff;color:#111827;border-radius:12px;padding:38px 40px;font-size:14px}
+#card-print h2{font-size:27px;letter-spacing:-.6px;color:#0b1220;font-weight:800}
+#card-print .who{color:#6b7280;margin-top:3px;font-size:14px}
+#card-print .rule{height:3px;background:#0b1220;margin:18px 0 4px;border-radius:2px}
+#card-print th{color:#9ca3af;border-bottom-color:#e5e7eb}
+#card-print td{border-bottom:1px solid #f3f4f6;padding:9px 8px}
+#card-print tfoot td{border-top:2px solid #0b1220;color:#0b1220}
+#card-print h4{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#6b7280;margin:24px 0 8px;font-weight:800}
+#card-print ul{list-style:none;font-size:13px;color:#374151}
+#card-print li{padding:3px 0 3px 20px;position:relative}
+#card-print li:before{content:"—";position:absolute;left:0;color:#9ca3af}
+#card-print li.ok:before{content:"✓";color:#059669;font-weight:700}
+#card-print .ft{margin-top:26px;padding-top:14px;border-top:1px solid #e5e7eb;font-size:11.5px;
+  color:#9ca3af;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+#card-print .ftb{color:#c3cbd6;font-weight:600;letter-spacing:.2px}
+
+.scr{border:1px solid var(--line);border-radius:10px;margin-bottom:10px;overflow:hidden;background:var(--ink2)}
+.scr summary{padding:13px 16px;cursor:pointer;font-weight:600;font-size:14px;color:#dbe6f5;list-style:none;display:flex;gap:10px;align-items:center}
+.scr summary::-webkit-details-marker{display:none}
+.scr summary:before{content:"▸";color:var(--acc);font-size:12px;transition:transform .15s}
+.scr[open] summary:before{transform:rotate(90deg)}
+.scr summary:hover{background:#182338}
+.scr .ans{padding:0 16px 15px 38px;color:#b9cbe6;font-size:13.5px;line-height:1.65;border-top:1px solid var(--line)}
+.scr .ans p{padding-top:12px}
+.scr .ans .q{color:#fff;font-style:italic}
+
+.note{font-size:12px;color:var(--dim);line-height:1.6;font-style:italic}
+.ckb{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--mut);cursor:pointer;user-select:none}
+.ckb input{width:auto;margin:0;accent-color:var(--acc);cursor:pointer}
+.pill{display:inline-block;padding:2px 8px;border-radius:99px;font-size:10.5px;font-weight:800;letter-spacing:.5px;text-transform:uppercase}
+.pill.g{background:#062a22;color:var(--ok);border:1px solid #0f5f4c}
+.pill.r{background:#2b0c16;color:var(--bad);border:1px solid #6b2038}
+.pill.a{background:#2b1206;color:var(--acc2);border:1px solid #7c3a10}
+
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,80px);background:#eaf6ff;color:#06283b;padding:11px 20px;border-radius:99px;font-weight:700;font-size:13px;box-shadow:0 12px 34px rgba(0,0,0,.5);opacity:0;transition:.28s cubic-bezier(.2,.9,.3,1.2);z-index:200;pointer-events:none}
+.toast.on{transform:translate(-50%,0);opacity:1}
+
+/* ---------- site footer ---------- */
+.sitefoot{border-top:1px solid var(--line);background:#0d1626;margin-top:60px}
+.sf{max-width:1180px;margin:0 auto;padding:22px 20px;display:flex;flex-wrap:wrap;gap:16px;
+    align-items:center;justify-content:space-between}
+.sfl{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.mark{
+  font-weight:800;font-size:15px;letter-spacing:-.3px;color:#04202e;
+  background:linear-gradient(135deg,var(--acc),#7dd3fc);
+  padding:5px 12px;border-radius:7px;white-space:nowrap
+}
+.sfm{font-size:13px;color:var(--mut)}
+.sfm b{color:#cfe0f5}
+.sfr{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.lic{font-size:11.5px;color:var(--dim)}
+.dot{color:#2e3f5e;font-size:11px}
+.sf2{padding-top:0;padding-bottom:26px;border-top:0}
+.sf2 span{font-size:11.5px;color:#4a5a76;font-style:italic}
+.lid{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-style:normal!important;
+     letter-spacing:.5px;color:#3d4d68!important}
+@media(max-width:700px){.sf{flex-direction:column;align-items:flex-start;gap:12px}}
+
+@media print{
+  body{background:#fff}
+  header,nav,.noprint{display:none!important}
+  .panel{display:none!important}
+  .panel.on{display:block!important;padding:0}
+  .wrap{padding:0;max-width:none}
+  #card-print{border-radius:0;padding:0}
+}
+
+/* ---------- lite additions ---------- */
+.freetag{font-size:10.5px;font-weight:800;letter-spacing:1.2px;color:#7dd3fc;
+  border:1px solid #1c4a6e;background:#0d2438;padding:5px 10px;border-radius:6px}
+a.b.up,a.b.up:visited{background:linear-gradient(135deg,#38bdf8,#0ea5e9);border-color:#38bdf8;
+  color:#04202e;font-weight:800;text-decoration:none;display:inline-block}
+a.b.up:hover{filter:brightness(1.08)}
+a.b.up.big{font-size:15px;padding:13px 26px;border-radius:10px;width:100%;text-align:center}
+
+.upsell{max-width:1180px;margin:56px auto 0;padding:0 22px}
+.us-h{border-top:1px solid var(--line);padding-top:34px}
+.us-k{font-size:11px;font-weight:800;letter-spacing:1.3px;color:#38bdf8;margin-bottom:10px}
+.us-t{font-size:27px;font-weight:800;letter-spacing:-.3px;color:#e8eef8;margin:0 0 10px}
+.us-p{font-size:14.5px;line-height:1.75;color:var(--mut);max-width:760px;margin:0}
+.us-g{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
+.us-c{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 19px}
+.us-i{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;
+  letter-spacing:1px;color:#3d4d68;margin-bottom:9px}
+.us-c h4{font-size:15px;font-weight:700;color:#e8eef8;margin:0 0 7px}
+.us-c p{font-size:13.5px;line-height:1.7;color:var(--mut);margin:0}
+.us-c em{color:#cfe0f5;font-style:italic}
+.us-c.buy{background:linear-gradient(160deg,#0d2438,#0c1424);border-color:#1c4a6e;
+  display:flex;flex-direction:column;justify-content:center;text-align:center;gap:4px}
+.us-price{font-size:46px;font-weight:800;color:#38bdf8;line-height:1.1}
+.us-once{font-size:12.5px;color:var(--mut);margin-bottom:14px}
+.us-fine{font-size:11.5px;line-height:1.6;color:#4a5a76;margin-top:12px}
+a.lic.lnk{color:#7dd3fc;text-decoration:none}
+a.lic.lnk:hover{text-decoration:underline}
+@media(max-width:960px){.us-g{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.us-g{grid-template-columns:1fr}.us-t{font-size:22px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hd">
+    <div>
+      <h1>Freelance Rate Calculator <span>2026</span></h1>
+      <div class="tag">Price like a business, not like a desperate applicant.</div>
+    </div>
+    <div class="hbtns noprint">
+      <span class="freetag">FREE VERSION</span>
+      <a class="b sm up" href="https://mshifat.gumroad.com/l/rate-calculator-2026" target="_blank" rel="noopener">Get the full version — $19</a>
+    </div>
+  </div>
+
+  <div class="curbar noprint">
+    <div class="cb2">
+      <span class="lb">Currency</span>
+      <div class="seg" id="seg-mode">
+        <button data-m="usd">USD only</button>
+        <button data-m="dual">USD + local</button>
+        <button data-m="local">Local only</button>
+      </div>
+
+      <div class="fxbox" id="fxbox">
+        <select id="i-cur" class="fxsel"></select>
+        <span class="lb" style="text-transform:none;letter-spacing:0">1&nbsp;USD&nbsp;=</span>
+        <input type="number" id="i-fx" step="any" style="width:96px;padding:6px 8px">
+        <span id="fx-code" class="lb" style="text-transform:none;letter-spacing:0"></span>
+        <button class="b sm" id="btn-fx" onclick="fetchFX()">Update rate</button>
+      </div>
+
+      <span style="flex:1"></span>
+      <span class="lb">Cost of living</span>
+      <select id="i-col" class="fxsel">
+        <option value="0">Custom / as typed</option>
+        <option value="1">Low — South Asia, SE Asia, much of Africa</option>
+        <option value="2">Medium — LatAm, E. Europe, Turkey, MENA</option>
+        <option value="3">High — W. Europe, Canada, Australia, US</option>
+        <option value="4">Very high — London, NYC, SF, Zurich, Singapore</option>
+      </select>
+    </div>
+  </div>
+</header>
+
+<div id="tabs" hidden></div>
+
+<div class="wrap">
+
+<!-- ============ RATE ============ -->
+<section class="panel on" id="p-rate">
+  <div class="heros" style="margin-bottom:18px">
+    <div class="hero min">
+      <div class="k">Minimum viable rate</div>
+      <div class="n" id="h-min">$0<em>/hr</em></div>
+      <div class="loc" id="h-min-loc"></div>
+      <div class="brk">
+        <div>Day (real)<b id="h-min-day">$0</b></div>
+        <div>Break-even month<b id="h-min-mo">$0</b></div>
+        <div>Billable hrs<b id="h-bill">0</b></div>
+      </div>
+    </div>
+    <div class="hero tgt">
+      <div class="k">Target rate — what you quote</div>
+      <div class="n" id="h-tgt">$0<em>/hr</em></div>
+      <div class="loc" id="h-tgt-loc"></div>
+      <div class="brk">
+        <div>Day (8h)<b id="h-tgt-day">$0</b></div>
+        <div>Week (5d)<b id="h-tgt-wk">$0</b></div>
+        <div>Month<b id="h-tgt-mo">$0</b></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="verdict" class="callout warn" style="margin-bottom:18px"></div>
+
+  <div class="grid g2">
+    <div class="card">
+      <h3>1 · What you need to earn <small>monthly, take-home</small></h3>
+      <div class="cb">
+        <table><thead><tr><th>Item</th><th id="th-life-1">Amount</th><th id="th-life-2" class="hide">USD</th><th></th></tr></thead>
+          <tbody id="t-life"></tbody>
+          <tfoot><tr><td>Personal total</td><td id="s-life">0</td><td id="s-life-u" class="hide">0</td><td></td></tr></tfoot>
+        </table>
+        <button class="b sm" style="margin-top:10px" onclick="addRow('life')">+ Add expense</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>2 · Business costs <small>monthly</small></h3>
+      <div class="cb">
+        <table><thead><tr><th>Item</th><th id="th-biz-1">Amount</th><th id="th-biz-2" class="hide">USD</th><th></th></tr></thead>
+          <tbody id="t-biz"></tbody>
+          <tfoot><tr><td>Business total</td><td id="s-biz">0</td><td id="s-biz-u" class="hide">0</td><td></td></tr></tfoot>
+        </table>
+        <button class="b sm" style="margin-top:10px" onclick="addRow('biz')">+ Add cost</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid g2" style="margin-top:18px">
+    <div class="card">
+      <h3>3 · Your real billable hours</h3>
+      <div class="cb">
+        <div class="row"><label>Working days / month</label><input type="number" id="i-days" min="1" max="31"></div>
+        <div class="row"><label>Hours at the desk / day</label><input type="number" id="i-hrs" min="1" max="16" step=".5"></div>
+        <div class="row"><label>Unpaid days off / sick</label><input type="number" id="i-off" min="0" max="20"></div>
+        <div class="row"><label>Billable efficiency %<span class="hint">Admin, pitching, calls, email — none of it bills. 50–65% is honest.</span></label><input type="number" id="i-eff" min="10" max="100" step="1"></div>
+        <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--line)">
+          <div style="display:flex;justify-content:space-between;font-size:13px"><span class="mut">Desk hours</span><b id="x-desk">0</b></div>
+          <div class="bar"><i style="background:#334b70;width:100%"></i></div>
+          <div style="display:flex;justify-content:space-between;font-size:13px;margin-top:9px"><span class="mut">Actually billable</span><b style="color:var(--ok)" id="x-bill">0</b></div>
+          <div class="bar"><i id="bar-bill" style="background:var(--ok)"></i></div>
+          <div class="note" style="margin-top:9px" id="x-leak"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>4 · Deductions &amp; positioning</h3>
+      <div class="cb">
+        <div class="row"><label>Payout / withdrawal fee %<span class="hint">Wise, Payoneer, PayPal, bank spread</span></label><input type="number" id="i-payout" step=".5"></div>
+        <div class="row"><label>Income tax %<span class="hint">your effective rate, not the top bracket</span></label><input type="number" id="i-tax" step=".5"></div>
+        <div class="row"><label>Platform commission %<span class="hint">Upwork 10 · Fiverr 20 · direct 0</span></label><input type="number" id="i-plat" step=".5"></div>
+        <div class="row"><label>Profit / buffer %<span class="hint">gear, slow months, upskilling</span></label><input type="number" id="i-buf" step=".5"></div>
+        <div class="row"><label>Experience level</label>
+          <select id="i-lvl">
+            <option value="1">Beginner (0–2 yrs)</option>
+            <option value="1.35">Intermediate (2–4 yrs)</option>
+            <option value="1.8">Senior (5–8 yrs)</option>
+            <option value="2.5">Expert / specialist (8+)</option>
+          </select>
+        </div>
+        <div class="row"><label>Your discipline</label>
+          <select id="i-field">
+            <option>Web development</option><option>UI / UX design</option>
+            <option>Copywriting</option><option>Video editing</option>
+            <option>Data &amp; automation</option><option>SEO / growth</option>
+            <option>Graphic design</option><option>Other</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:18px">
+    <h3>Where your target rate sits <small id="bm-field"></small></h3>
+    <div class="cb"><div id="bench"></div></div>
+  </div>
+
+  <div class="card" style="margin-top:18px">
+    <h3>The money trail <small>from client invoice to your bank</small></h3>
+    <div class="cb"><div id="waterfall"></div></div>
+  </div>
+</section>
+
+
+
+<div class="upsell noprint">
+  <div class="us-h">
+    <div>
+      <div class="us-k">YOU HAVE THE NUMBER. NOW YOU HAVE TO DEFEND IT.</div>
+      <h2 class="us-t">The full version does the other four jobs</h2>
+      <p class="us-p">This free page answers one question: what is your rate. The paid version is what you
+      actually use in front of a client &mdash; quoting a project, deciding whether a retainer is worth it,
+      sending a rate card, and knowing what to say when they push back.</p>
+    </div>
+  </div>
+  <div class="us-g">
+    <div class="us-c">
+      <div class="us-i">01</div>
+      <h4>Project pricing</h4>
+      <p>Break a job into phases, add a risk buffer per phase, then layer rush fees, scope-creep and
+      revision limits on top. Get a quote you can defend line by line.</p>
+    </div>
+    <div class="us-c">
+      <div class="us-i">02</div>
+      <h4>Retainer vs project</h4>
+      <p>Put a monthly retainer and a one-off project side by side at their <em>true</em> hourly rate &mdash;
+      after unbilled meetings, scope creep and late payment. The answer is often not the one that feels safer.</p>
+    </div>
+    <div class="us-c">
+      <div class="us-i">03</div>
+      <h4>Client-ready rate card</h4>
+      <p>A clean one-page rate card with your tiers, terms and deposit policy, in your currency or the
+      client's. Print straight to PDF and attach it to the proposal.</p>
+    </div>
+    <div class="us-c">
+      <div class="us-i">04</div>
+      <h4>11 negotiation scripts</h4>
+      <p>Word-for-word answers to &ldquo;that's too expensive&rdquo;, &ldquo;others charge less&rdquo;,
+      &ldquo;we have lots more work coming&rdquo; &mdash; each one pre-filled with your own calculated numbers.</p>
+    </div>
+    <div class="us-c">
+      <div class="us-i">05</div>
+      <h4>50 currencies, and it remembers</h4>
+      <p>Ten currencies here; fifty in the full version, with live rates and cost-of-living presets by region.
+      Your inputs save automatically, and export to a file you keep.</p>
+    </div>
+    <div class="us-c buy">
+      <div class="us-price">$19</div>
+      <div class="us-once">one payment &middot; no subscription</div>
+      <a class="b up big" href="https://mshifat.gumroad.com/l/rate-calculator-2026" target="_blank" rel="noopener">Get the full version</a>
+      <div class="us-fine">Single HTML file. Works offline, forever. Your numbers never leave your device.</div>
+    </div>
+  </div>
+</div>
+
+</div>
+<footer class="sitefoot noprint">
+  <div class="sf">
+    <div class="sfl">
+      <div class="mark">MShifat</div>
+      <div class="sfm">Freelance Rate Calculator <b>2026</b> — free edition. Share it with anyone.</div>
+    </div>
+    <div class="sfr">
+      <span class="lic">© <span id="yr"></span> MShifat</span>
+      <span class="dot">·</span>
+      <a class="lic lnk" href="https://mshifat.gumroad.com/l/rate-calculator-2026" target="_blank" rel="noopener">Full version — $19</a>
+    </div>
+  </div>
+  <div class="sf sf2">
+    <span>Nothing is saved and nothing is sent anywhere — this page does its maths in your browser and forgets.</span>
+    <span id="lic-id" class="lid"></span>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+const NOPE=new Proxy({},{get(t,k){
+  if(k==="classList")return{add(){},remove(){},toggle(){},contains(){return false}};
+  if(k==="style"||k==="dataset")return{};
+  if(k==="value"||k==="textContent"||k==="innerHTML")return"";
+  if(k==="checked")return false;
+  if(k===Symbol.toPrimitive||k==="toString")return()=>"";
+  if(typeof k==="string")return function(){};
+  return undefined;},set(){return true;}});
+const $=id=>document.getElementById(id)||NOPE;
+const KEY="frc2026.v2";
+
+/* ================= CURRENCIES =================
+   rate = units per 1 USD (indicative, user-editable)
+   dec  = decimals to show                            */
+const CUR={
+ USD:{n:"US Dollar",r:1,d:2},        EUR:{n:"Euro",r:.92,d:2},
+ GBP:{n:"British Pound",r:.79,d:2},  CAD:{n:"Canadian Dollar",r:1.36,d:2},
+ AUD:{n:"Australian Dollar",r:1.52,d:2}, NZD:{n:"New Zealand Dollar",r:1.64,d:2},
+ CHF:{n:"Swiss Franc",r:.88,d:2},    JPY:{n:"Japanese Yen",r:152,d:0},
+ CNY:{n:"Chinese Yuan",r:7.2,d:2},   HKD:{n:"Hong Kong Dollar",r:7.8,d:2},
+ SGD:{n:"Singapore Dollar",r:1.34,d:2}, KRW:{n:"South Korean Won",r:1350,d:0},
+ TWD:{n:"Taiwan Dollar",r:32,d:0},   INR:{n:"Indian Rupee",r:84,d:0},
+ PKR:{n:"Pakistani Rupee",r:278,d:0},BDT:{n:"Bangladeshi Taka",r:122,d:0},
+ LKR:{n:"Sri Lankan Rupee",r:300,d:0},NPR:{n:"Nepalese Rupee",r:134,d:0},
+ IDR:{n:"Indonesian Rupiah",r:15800,d:0}, PHP:{n:"Philippine Peso",r:57,d:0},
+ VND:{n:"Vietnamese Dong",r:25400,d:0},   THB:{n:"Thai Baht",r:35,d:0},
+ MYR:{n:"Malaysian Ringgit",r:4.5,d:2},   AED:{n:"UAE Dirham",r:3.67,d:2},
+ SAR:{n:"Saudi Riyal",r:3.75,d:2},   QAR:{n:"Qatari Riyal",r:3.64,d:2},
+ ILS:{n:"Israeli Shekel",r:3.7,d:2}, TRY:{n:"Turkish Lira",r:34,d:0},
+ EGP:{n:"Egyptian Pound",r:48,d:0},  NGN:{n:"Nigerian Naira",r:1550,d:0},
+ KES:{n:"Kenyan Shilling",r:129,d:0},GHS:{n:"Ghanaian Cedi",r:15,d:2},
+ ZAR:{n:"South African Rand",r:18.5,d:2}, MAD:{n:"Moroccan Dirham",r:9.9,d:2},
+ BRL:{n:"Brazilian Real",r:5.5,d:2}, MXN:{n:"Mexican Peso",r:18.5,d:2},
+ ARS:{n:"Argentine Peso",r:1000,d:0},COP:{n:"Colombian Peso",r:4200,d:0},
+ CLP:{n:"Chilean Peso",r:950,d:0},   PEN:{n:"Peruvian Sol",r:3.75,d:2},
+ PLN:{n:"Polish Zloty",r:4.0,d:2},   CZK:{n:"Czech Koruna",r:23,d:0},
+ HUF:{n:"Hungarian Forint",r:360,d:0}, RON:{n:"Romanian Leu",r:4.6,d:2},
+ SEK:{n:"Swedish Krona",r:10.7,d:2}, NOK:{n:"Norwegian Krone",r:10.9,d:2},
+ DKK:{n:"Danish Krone",r:6.9,d:2},   UAH:{n:"Ukrainian Hryvnia",r:41,d:0},
+ KZT:{n:"Kazakh Tenge",r:490,d:0},   RSD:{n:"Serbian Dinar",r:108,d:0}
+};
+/* locale hint per currency so Intl puts the symbol in the right place */
+const LITECUR=["USD","EUR","GBP","CAD","AUD","INR","BRL","PHP","NGN","ZAR"];
+const LOC={USD:"en-US",EUR:"de-DE",GBP:"en-GB",CAD:"en-CA",AUD:"en-AU",NZD:"en-NZ",CHF:"de-CH",
+ JPY:"ja-JP",CNY:"zh-CN",HKD:"en-HK",SGD:"en-SG",KRW:"ko-KR",TWD:"zh-TW",INR:"en-IN",PKR:"en-PK",
+ BDT:"en-BD",LKR:"en-LK",NPR:"en-NP",IDR:"id-ID",PHP:"en-PH",VND:"vi-VN",THB:"th-TH",MYR:"ms-MY",
+ AED:"en-AE",SAR:"en-SA",QAR:"en-QA",ILS:"he-IL",TRY:"tr-TR",EGP:"en-EG",NGN:"en-NG",KES:"en-KE",
+ GHS:"en-GH",ZAR:"en-ZA",MAD:"fr-MA",BRL:"pt-BR",MXN:"es-MX",ARS:"es-AR",COP:"es-CO",CLP:"es-CL",
+ PEN:"es-PE",PLN:"pl-PL",CZK:"cs-CZ",HUF:"hu-HU",RON:"ro-RO",SEK:"sv-SE",NOK:"nb-NO",DKK:"da-DK",
+ UAH:"uk-UA",KZT:"kk-KZ",RSD:"sr-RS"};
+
+/* country/region → currency, for first-run auto-detect */
+const REGION={US:"USD",GB:"GBP",CA:"CAD",AU:"AUD",NZ:"NZD",CH:"CHF",JP:"JPY",CN:"CNY",HK:"HKD",
+ SG:"SGD",KR:"KRW",TW:"TWD",IN:"INR",PK:"PKR",BD:"BDT",LK:"LKR",NP:"NPR",ID:"IDR",PH:"PHP",
+ VN:"VND",TH:"THB",MY:"MYR",AE:"AED",SA:"SAR",QA:"QAR",IL:"ILS",TR:"TRY",EG:"EGP",NG:"NGN",
+ KE:"KES",GH:"GHS",ZA:"ZAR",MA:"MAD",BR:"BRL",MX:"MXN",AR:"ARS",CO:"COP",CL:"CLP",PE:"PEN",
+ PL:"PLN",CZ:"CZK",HU:"HUF",RO:"RON",SE:"SEK",NO:"NOK",DK:"DKK",UA:"UAH",KZ:"KZT",RS:"RSD",
+ DE:"EUR",FR:"EUR",ES:"EUR",IT:"EUR",NL:"EUR",PT:"EUR",IE:"EUR",BE:"EUR",AT:"EUR",FI:"EUR",
+ GR:"EUR",SK:"EUR",SI:"EUR",EE:"EUR",LV:"EUR",LT:"EUR",HR:"EUR",CY:"EUR",MT:"EUR",LU:"EUR"};
+
+/* cost-of-living multipliers applied to the base USD expense vector */
+const COL=[null,1,2.1,4.6,7.2];
+
+/* base monthly personal + business costs, in USD, at "Low" */
+const BASE_LIFE=[["Rent / housing",148],["Food & groceries",123],["Utilities, internet, phone",49],
+ ["Transport",41],["Family / dependents",82],["Health & insurance",33],
+ ["Savings & investment",98],["Personal / leisure",66]];
+const BASE_BIZ=[["Software & subscriptions",25],["Hardware fund (amortised)",33],
+ ["Co-working / backup internet",20],["Courses & learning",16],["Marketing / portfolio",12]];
+
+/* ---------- defaults ---------- */
+function mkDef(){
+  return{
+    mode:"dual", cur:"EUR", fx:CUR.EUR.r, col:"3", cardCur:"USD",
+    life:BASE_LIFE.map(([n,v])=>[n,v*COL[3]]),
+    biz :BASE_BIZ .map(([n,v])=>[n,v*COL[3]]),
+    days:22,hrs:8,off:2,eff:60,
+    payout:2,tax:20,plat:10,buf:15,lvl:"1.35",field:"Web development",
+    phases:[["Discovery & research",6,15],["Strategy / wireframes",10,20],["Design / build",30,25],
+            ["Revisions (2 rounds)",8,20],["Testing & QA",6,15],["Handoff & documentation",4,10],
+            ["Project management / calls",6,10]],
+    mods:[["Rush delivery (compressed timeline)",0],["Difficult client / unclear brief",0],
+          ["Extra revision rounds beyond scope",0],["Full rights / exclusivity",0],
+          ["Weekend / holiday work",0],["Discount (long-term / referral)",0]],
+    pname:"Website redesign",pclient:"Acme Co.",
+    r:{fee:3200,hrs:60,un:10,mo:6,creep:40,delay:10},
+    j:{fee:4000,hrs:55,un:4,mo:1,creep:20,delay:25},
+    cname:"Your Name",cspec:"Web Design & Development",credit:true
+  };
+}
+
+/* ---------- first-run auto-detect ---------- */
+function detect(){
+  const d=mkDef();
+  let cc="";
+  try{
+    const l=(navigator.languages&&navigator.languages[0])||navigator.language||"";
+    const m=l.match(/[-_]([A-Z]{2})\b/i); if(m)cc=m[1].toUpperCase();
+    if(!cc){const tz=Intl.DateTimeFormat().resolvedOptions().timeZone||"";
+      const T={"Asia/Dhaka":"BD","Asia/Kolkata":"IN","Asia/Karachi":"PK","Asia/Manila":"PH",
+        "Asia/Jakarta":"ID","Europe/London":"GB","America/New_York":"US","America/Los_Angeles":"US",
+        "America/Sao_Paulo":"BR","Africa/Lagos":"NG","Australia/Sydney":"AU"};
+      cc=T[tz]||"";}
+  }catch(e){}
+  let cur=REGION[cc];
+  if(cur&&!LITECUR.includes(cur))cur="USD";
+  if(cur&&CUR[cur]){ d.cur=cur; d.fx=CUR[cur].r; }
+  // cost-of-living guess
+  const HIGH="US GB CA AU NZ CH JP DE FR NL BE AT IE FI SE NO DK IT ES".split(" ");
+  const VHIGH="SG HK LU".split(" ");
+  const MED="BR MX AR CO CL PE PL CZ HU RO TR ZA MY TH CN AE SA QA IL GR RS UA KZ".split(" ");
+  if(VHIGH.includes(cc))d.col="4"; else if(HIGH.includes(cc))d.col="3";
+  else if(MED.includes(cc))d.col="2"; else if(cc)d.col="1"; else d.col="3";
+  const m=COL[+d.col]/COL[3];
+  d.life=d.life.map(([n,v])=>[n,v*m]); d.biz=d.biz.map(([n,v])=>[n,v*m]);
+  const scale=(COL[+d.col]/COL[3]);
+  d.r.fee=Math.round(3200*scale/50)*50; d.j.fee=Math.round(4000*scale/50)*50;
+  d.cardCur=cur&&cur!=="USD"?"USD":"USD";
+  return d;
+}
+
+let S=load();
+function load(){
+  return detect();
+}
+function save(){/* lite: nothing is stored */}
+
+/* ================= FORMATTING ================= */
+const fxRate=()=>Math.max(1e-9,+S.fx||1);
+const isDual =()=>S.mode==="dual";
+const isUSD  =()=>S.mode==="usd";
+const isLocal=()=>S.mode==="local";
+/* the currency the user types/reads in the main UI */
+const uiCur = ()=> isUSD()?"USD":S.cur;
+/* multiply a USD figure to get it in the UI currency */
+const uiMul = ()=> isUSD()?1:fxRate();
+
+/* symbol fallbacks — some browsers/OSes ship a trimmed ICU and print the
+   3-letter code instead of the symbol. We patch those back in. */
+const SYM={BDT:"\u09F3",LKR:"Rs",NPR:"Rs",PKR:"Rs",GHS:"\u20B5",KES:"KSh",
+ MAD:"DH",RSD:"din",KZT:"\u20B8",UAH:"\u20B4",EGP:"E\u00A3",QAR:"QR",SAR:"SR",
+ AED:"AED",TWD:"NT$",MYR:"RM",PEN:"S/",COP:"$",CLP:"$",ARS:"$"};
+function fmt(v,code,dec){
+  v=isFinite(v)?v:0;
+  const c=CUR[code]||CUR.USD;
+  const d=dec===undefined?c.d:dec;
+  let s;
+  try{
+    s=new Intl.NumberFormat(LOC[code]||"en-US",
+      {style:"currency",currency:code,minimumFractionDigits:d,maximumFractionDigits:d}).format(v);
+  }catch(e){
+    s=code+"\u00A0"+v.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
+  }
+  /* if the code leaked through instead of a symbol, swap in our fallback */
+  if(SYM[code]&&s.indexOf(code)>-1)s=s.replace(code,SYM[code]).replace(/\u00A0(?=[\d\-])/,"");
+  return s;
+}
+/* money in USD terms */
+const usd =v=>fmt(v,"USD",0);
+const usd2=v=>fmt(v,"USD",2);
+/* money in the local currency, given a USD input */
+const loc =v=>fmt(v*fxRate(),S.cur,CUR[S.cur]?CUR[S.cur].d:2);
+const loc2=v=>fmt(v*fxRate(),S.cur,Math.min(2,CUR[S.cur]?CUR[S.cur].d:2));
+/* the primary display: whatever mode says. input is ALWAYS USD. */
+function M(v,prec){
+  const big=prec==="0";
+  if(isLocal())return big?loc(v):loc2(v);
+  return big?usd(v):usd2(v);
+}
+const M0=v=>M(v,"0"), M2=v=>M(v,"2");
+/* secondary line — only meaningful in dual mode */
+const M2nd  =v=>isDual()?loc(v):"";
+const M2nd2 =v=>isDual()?loc2(v):"";
+
+const n0=v=>(isFinite(v)?v:0).toLocaleString("en-US",{maximumFractionDigits:0});
+const n1=v=>(isFinite(v)?v:0).toLocaleString("en-US",{maximumFractionDigits:1});
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* ================= MODEL ================= */
+function calc(){
+  const life=S.life.reduce((a,r)=>a+(+r[1]||0),0);   // USD
+  const biz =S.biz .reduce((a,r)=>a+(+r[1]||0),0);   // USD
+  const needUSD=life+biz;
+
+  const deskH=Math.max(0,(+S.days-+S.off))*(+S.hrs||0);
+  const billH=Math.max(1,deskH*(+S.eff||0)/100);
+
+  const keep=(1-(+S.tax||0)/100)*(1-(+S.plat||0)/100)*(1-(+S.payout||0)/100);
+  const gross=needUSD/Math.max(.05,keep);
+  const grossBuf=gross*(1+(+S.buf||0)/100);
+  const min=grossBuf/billH;
+  const tgt=min*(+S.lvl||1);
+
+  let ph=0,pb=0;
+  S.phases.forEach(p=>{ph+=+p[1]||0;pb+=(+p[1]||0)*(1+(+p[2]||0)/100);});
+  const base=pb*tgt;
+  const modPct=S.mods.reduce((a,m)=>a+(+m[1]||0),0)/100;
+  const modAmt=base*modPct;
+  const preFee=base+modAmt;
+  const platFee=preFee/Math.max(.05,1-(+S.plat||0)/100)-preFee;
+  const total=preFee+platFee;
+
+  const side=o=>{
+    const th=(+o.hrs||0)+(+o.un||0);
+    const nom=(+o.fee||0)/Math.max(1,+o.hrs||1);
+    const tru=(+o.fee||0)/Math.max(1,th);
+    const risk=tru*(1-(+o.creep||0)/200)*(1-(+o.delay||0)/200);
+    return{th,nom,tru,risk,lock:(+o.fee||0)*(+o.mo||0),gap:risk-tgt};
+  };
+  const R=side(S.r),J=side(S.j);
+  const rFactor=(1-(+S.r.creep||0)/200)*(1-(+S.r.delay||0)/200);
+  const rShould=tgt*R.th/Math.max(.05,rFactor);
+  const rCap=(+S.r.fee||0)*rFactor/Math.max(.01,tgt);
+
+  return{life,biz,needUSD,deskH,billH,keep,gross,grossBuf,min,tgt,
+         ph,pb,base,modPct,modAmt,platFee,total,R,J,rShould,rCap};
+}
+
+/* ================= EDITABLE TABLES =================
+   stored in USD; displayed/typed in the UI currency  */
+function rowsHTML(key){
+  const mul=uiMul();
+  return S[key].map((r,i)=>{
+    const shown=(+r[1]||0)*mul;
+    const dec=(CUR[uiCur()]||CUR.USD).d;
+    return `<tr>
+    <td><input class="nm" type="text" value="${esc(r[0])}" oninput="setRow('${key}',${i},0,this.value)"></td>
+    <td><input type="number" step="any" value="${dec?shown.toFixed(dec):Math.round(shown)}" oninput="setRow('${key}',${i},1,this.value)"></td>
+    <td class="${isDual()?"mut":"mut hide"}" id="${key}u${i}"></td>
+    <td><button class="x" onclick="delRow('${key}',${i})" title="Remove">×</button></td></tr>`;
+  }).join("");
+}
+function setRow(k,i,j,v){
+  if(j===0){S[k][i][0]=v;}
+  else{S[k][i][1]=(+v||0)/uiMul(); S.col="0"; $("i-col").value="0";}
+  save();render();
+}
+function delRow(k,i){S[k].splice(i,1);save();renderTables();render();}
+function addRow(k){S[k].push(["New item",0]);save();renderTables();render();}
+
+function phasesHTML(){
+  return S.phases.map((p,i)=>`<tr>
+    <td><input class="nm" type="text" value="${esc(p[0])}" oninput="setPh(${i},0,this.value)"></td>
+    <td><input type="number" step=".5" value="${+p[1]||0}" oninput="setPh(${i},1,this.value)" style="width:64px"></td>
+    <td><input type="number" value="${+p[2]||0}" oninput="setPh(${i},2,this.value)" style="width:58px"></td>
+    <td class="mut" id="phb${i}"></td><td id="phu${i}"></td>
+    <td><button class="x" onclick="delPhase(${i})">×</button></td></tr>`).join("");
+}
+function setPh(i,j,v){S.phases[i][j]=j?(+v||0):v;save();render();}
+function delPhase(i){S.phases.splice(i,1);save();renderTables();render();}
+function addPhase(){S.phases.push(["New phase",4,15]);save();renderTables();render();}
+
+const MODHINT={0:"typical 25–50%",1:"the PITA tax, 10–25%",2:"per extra round",
+  3:"they own it outright, 15–30%",4:"50%+ if it costs you days off",5:"negative. use rarely"};
+function modsHTML(){
+  return S.mods.map((m,i)=>`<tr>
+    <td style="font-size:13px">${esc(m[0])}<span class="hint">${MODHINT[i]||""}</span></td>
+    <td><input type="number" value="${+m[1]||0}" oninput="setMod(${i},this.value)" style="width:64px"></td>
+    <td id="mu${i}" class="mut"></td>
+    <td id="mb${i}" class="${isDual()?"mut":"mut hide"}"></td></tr>`).join("");
+}
+function setMod(i,v){S.mods[i][1]=+v||0;save();render();}
+
+function renderTables(){
+  $("t-life").innerHTML=rowsHTML("life");
+  $("t-biz").innerHTML=rowsHTML("biz");
+  $("t-ph").innerHTML=phasesHTML();
+  $("t-mod").innerHTML=modsHTML();
+}
+
+/* ================= BENCHMARKS ================= */
+const BENCH={"Web development":[25,80],"UI / UX design":[30,90],"Copywriting":[35,120],
+ "Video editing":[25,70],"Data & automation":[40,110],"SEO / growth":[35,100],
+ "Graphic design":[25,75],"Other":[25,85]};
+function renderBench(c){
+  const [lo,hi]=BENCH[S.field]||BENCH.Other;
+  const max=Math.max(hi*1.15,c.tgt*1.15,10);
+  const pos=v=>Math.min(100,Math.max(0,v/max*100));
+  $("bm-field").textContent="2026 global · "+S.field+" · quoted in USD";
+  const inRange=c.tgt>=lo&&c.tgt<=hi;
+  const pill=c.tgt<lo?'<span class="pill r">below market</span>'
+            :c.tgt>hi?'<span class="pill a">premium tier</span>'
+            :'<span class="pill g">in market</span>';
+  $("bench").innerHTML=`
+    <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin-bottom:7px">
+      <span>Market band <b style="color:#d8e4f4">${usd(lo)}–${usd(hi)}/hr</b></span>${pill}
+    </div>
+    <div style="position:relative;height:34px">
+      <div style="position:absolute;top:12px;left:0;right:0;height:9px;border-radius:5px;background:#16213a"></div>
+      <div style="position:absolute;top:12px;height:9px;border-radius:5px;background:linear-gradient(90deg,#1e5f8f,#38bdf8);left:${pos(lo)}%;width:${pos(hi)-pos(lo)}%"></div>
+      <div style="position:absolute;top:5px;left:${pos(c.min)}%;transform:translateX(-50%);width:3px;height:23px;background:var(--ok);border-radius:2px"></div>
+      <div style="position:absolute;top:0;left:${pos(c.tgt)}%;transform:translateX(-50%);width:3px;height:33px;background:var(--acc2);border-radius:2px"></div>
+      <div style="position:absolute;top:-2px;left:${pos(c.tgt)}%;transform:translate(-50%,-100%);font-size:11px;font-weight:800;color:var(--acc2);white-space:nowrap">you ${usd2(c.tgt)}</div>
+    </div>
+    <div style="display:flex;justify-content:space-between;font-size:10.5px;color:var(--dim);margin-top:4px"><span>$0</span><span>${usd(max)}/hr</span></div>
+    <p class="note" style="margin-top:12px">${
+      inRange?"Your target sits inside the market band. Hold it — and stop apologising for it in proposals."
+      :c.tgt<lo?"You are under the floor of your own market. That is not a skill gap, it is a positioning gap. Narrow your niche and raise the number."
+      :"You are priced above the standard band. That is fine — but the pitch has to sell an outcome, not hours."
+    } Benchmarks are quoted in USD because that is how cross-border clients budget, wherever you live.</p>`;
+}
+
+/* ================= WATERFALL ================= */
+function renderWaterfall(c){
+  const afterPlat=100*(1-(+S.plat||0)/100);
+  const afterPay=afterPlat*(1-(+S.payout||0)/100);
+  const afterTax=afterPay*(1-(+S.tax||0)/100);
+  const steps=[["Client invoices you",100,"#38bdf8"],["− platform commission",afterPlat,"#7dd3fc"],
+    ["− payout / FX spread",afterPay,"#a5b4fc"],["− income tax",afterTax,"#34d399"]];
+  const net=c.tgt*afterTax/100;
+  $("waterfall").innerHTML=steps.map(([k,v,col])=>`
+    <div style="margin-bottom:9px">
+      <div style="display:flex;justify-content:space-between;font-size:12.5px">
+        <span class="mut">${k}</span><b>${v.toFixed(1)}%  ·  ${M2(c.tgt*v/100)}/hr</b></div>
+      <div class="bar"><i style="width:${v}%;background:${col}"></i></div>
+    </div>`).join("")+
+    `<p class="note" style="margin-top:10px">Of every <b style="color:#d8e4f4">${M2(c.tgt)}</b> you invoice, <b style="color:var(--ok)">${M2(net)}</b> reaches your bank${isDual()?` — about <b style="color:var(--ok)">${loc2(net)}</b>`:""}. That gap is exactly why the rate has to be bigger than your costs.</p>`;
+}
+
+/* ================= RATE CARD ================= */
+function renderCard(c){
+  const t=c.tgt, cc=S.cardCur, rate=cc==="USD"?1:(cc===S.cur?fxRate():(CUR[cc]?CUR[cc].r:1));
+  const dec=(CUR[cc]||CUR.USD).d;
+  const f =v=>fmt(v*rate,cc,v*rate<100?Math.max(dec,dec):dec);
+  const f2=v=>fmt(v*rate,cc,dec);
+  const rows=[["Hourly — ad hoc / support",t],["Half day (4 hrs)",t*4*1.05],["Full day (8 hrs)",t*8],
+    ["Week sprint (5 days)",t*8*5*.95],["Monthly retainer — up to 40 hrs",t*40*1.1],
+    ["Monthly retainer — up to 80 hrs",t*80*1.05],["Consultation call (60 min)",t*1.5],
+    ["Extra revision round",t*2]];
+  const d=new Date(), exp=new Date(d.getTime()+90*864e5);
+  const fd=x=>x.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});
+  const showAlt=cc!=="USD";
+  $("card-print").innerHTML=`
+    <h2>${esc(S.cname||"Your Name")}</h2>
+    <div class="who">${esc(S.cspec||"Freelance services")} &nbsp;·&nbsp; Rate card ${d.getFullYear()}</div>
+    <div class="rule"></div>
+    <table>
+      <thead><tr><th>Engagement</th><th>${cc}</th>${showAlt?"<th>USD</th>":""}</tr></thead>
+      <tbody>${rows.map(([k,v])=>`<tr><td>${k}</td><td><b>${f2(v)}</b></td>${showAlt?`<td style="color:#9ca3af">${v<100?usd2(v):usd(v)}</td>`:""}</tr>`).join("")}
+      <tr><td>Rush surcharge (compressed timeline)</td><td><b>+35%</b></td>${showAlt?'<td style="color:#9ca3af">—</td>':""}</tr></tbody>
+      <tfoot><tr><td>Fixed project — ${esc(S.pname||"custom scope")}, from</td><td>${f2(c.total)}</td>${showAlt?`<td style="color:#6b7280">${usd(c.total)}</td>`:""}</tr></tfoot>
+    </table>
+    <h4>Included in every engagement</h4>
+    <ul>
+      <li class="ok">Two revision rounds on every deliverable</li>
+      <li class="ok">Async updates twice weekly, plus one scheduled call</li>
+      <li class="ok">Written scope document before any work begins</li>
+      <li class="ok">Source files transferred on final payment</li>
+      <li class="ok">14 days of post-delivery bug support</li>
+    </ul>
+    <h4>Terms</h4>
+    <ul>
+      <li>50% deposit secures the booking. Balance due on delivery.</li>
+      <li>Payment within 7 days of invoice; 5% late fee thereafter.</li>
+      <li>Scope changes are quoted separately before new work starts.</li>
+      <li>Cancellation after start: deposit is non-refundable.</li>
+      <li>Invoiced in ${cc}${showAlt?`. USD column indicative at 1 USD = ${n0(rate)} ${cc}`:""} — bank charges are the client's responsibility.</li>
+    </ul>
+    <div class="ft">
+      <span>Issued ${fd(d)} · valid through ${fd(exp)} · rates reviewed every 6 months</span>
+      ${S.credit!==false?'<span class="ftb">Priced with Freelance Rate Calculator 2026 &nbsp;·&nbsp; MShifat</span>':""}
+    </div>`;
+}
+
+/* ================= SCRIPTS ================= */
+function renderScripts(c){
+  const t=M2(c.tgt), rush=M0(c.tgt*1.35), rev=M0(c.tgt*2), day=M0(c.tgt*8), ret=M0(c.rShould);
+  const L=[
+    ['"That\'s too expensive."',`I understand. My rate reflects the outcome, not the hours — it works out to ${t} an hour, or ${day} a day. If the budget is fixed, I can reduce scope to match. Which of these deliverables matters least to you?`],
+    ['"Others charge a fraction of that."',`They might. I'd compare on the total cost of the finished result rather than the hourly. Most of my clients came to me after paying twice for the cheaper version.`],
+    ['"Do a cheap first project to prove yourself."',`My portfolio is the proof. I do offer a paid pilot — one scoped piece at my full rate of ${t}/hr — so you can see how I work before committing to the whole thing.`],
+    ['"This should be quick for someone like you."',`It is quick because of the years behind it. You're paying for the speed, not the difficulty.`],
+    ['"We have a lot of work coming."',`Great — I discount volume, not the first project. Commit to a retainer and I'll build the rate around that. Right now that's ${ret} a month for the hours we discussed.`],
+    ['"Can you throw in a few more revisions?"',`Two rounds are included. Beyond that it's ${rev} per round. Most projects never get there — the scope document is what keeps us out of it.`],
+    ['"We need it by Friday." (it\'s Wednesday)',`I can make Friday work with a 35% rush fee — that's ${rush}/hr, and it covers reprioritising my other clients. Or Tuesday at the standard rate. Your call.`],
+    ['"Send us your best price."',`This is the price for this scope. If your budget is a different number, tell me what it is and I'll tell you honestly what fits inside it.`],
+    ['"Can we pay on delivery?"',`I work on 50% upfront — it's how I hold the slot in my calendar. Once the deposit clears, we start.`],
+    ['"Can you invoice in our currency?"',`Happy to. I quote in ${S.cardCur} and I'll hold that rate for 90 days — after that we'd re-check it, since the exchange rate moves and I absorb that risk, not you.`],
+    ['"Your rate went up."',`It did, as it does each year. Everything already scheduled held at the old rate — this quote reflects current pricing at ${t}/hr.`]
+  ];
+  $("scripts").innerHTML=L.map(([q,a],i)=>`
+    <details class="scr"${i===0?" open":""}>
+      <summary>${esc(q)}</summary>
+      <div class="ans"><p><span class="q">You say:</span> ${esc(a)}</p></div>
+    </details>`).join("");
+  $("email").textContent=
+`Subject: Rate update from ${S.cname||"me"} — effective in 45 days
+
+Hi [Name],
+
+A quick heads-up: starting [date], my rate moves to ${M2(c.tgt)}/hr (${M0(c.tgt*8)} per day).
+
+You've been great to work with, so I wanted to give you plenty of notice rather than surprise you on an invoice. Anything already scheduled or quoted stays at the current rate — this only affects new work booked after that date.
+
+Happy to jump on a call if it's useful.
+
+Thanks,
+${S.cname||"[Your name]"}`;
+}
+
+/* ================= RENDER ================= */
+const TERMS=["Two revision rounds are included. Additional rounds are billed hourly.",
+ "A revision round = one consolidated set of feedback, delivered once.",
+ "Scope changes are quoted separately before any new work begins.",
+ "50% deposit before start. Balance due before final files are released.",
+ "Timeline starts when the deposit clears and all assets are received.",
+ "Client delays beyond 10 days may require re-quoting at current rates.",
+ "Rush requests inside the agreed timeline incur the rush surcharge.",
+ "Final files transfer on full payment. Source files quoted separately.",
+ "Invoices are issued in a single agreed currency; bank and FX charges are the client's."];
+const RULES=["Price a retainer on <b>access</b>, not hours. You are reserving capacity.",
+ "Cap the hours. \"Up to 40/month\" — overage billed hourly.",
+ "Unused hours do not roll over. Say it in writing, in month one.",
+ "Charge 10–20% <b>more</b> per hour if the client is high-touch.",
+ "Charge 10–15% <b>less</b> only if the work is predictable and low-admin.",
+ "Bill on the 1st, in advance. Never in arrears.",
+ "Review and re-price every 6 months. Put the date in the contract.",
+ "A retainer below your floor is a job with none of the benefits."];
+
+function render(){
+  const c=calc(), dual=isDual(), U=uiCur();
+
+  /* currency chrome */
+  document.querySelectorAll("#seg-mode button").forEach(b=>b.classList.toggle("on",b.dataset.m===S.mode));
+  $("fxbox").classList.toggle("off",isUSD());
+  $("fx-code").textContent=S.cur;
+  const unit=U+" / mo";
+  $("th-life-1").textContent=unit; $("th-biz-1").textContent=unit;
+  ["th-life-2","th-biz-2","s-life-u","s-biz-u","th-mod-2"].forEach(id=>$(id).classList.toggle("hide",!dual));
+  if(dual){$("th-life-2").textContent=S.cur;$("th-biz-2").textContent=S.cur;$("th-mod-2").textContent=S.cur;}
+  $("lb-rfee").textContent="in "+U; $("lb-jfee").textContent="in "+U;
+
+  /* heroes */
+  $("h-min").innerHTML=M2(c.min)+"<em>/hr</em>";
+  $("h-tgt").innerHTML=M2(c.tgt)+"<em>/hr</em>";
+  $("h-min-loc").textContent=dual?loc2(c.min)+"/hr":"";
+  $("h-tgt-loc").textContent=dual?loc2(c.tgt)+"/hr":"";
+  $("h-min-day").textContent=M0(c.min*(+S.hrs)*(+S.eff)/100);
+  $("h-min-mo").textContent=M0(c.grossBuf);
+  $("h-bill").textContent=n1(c.billH)+" hrs";
+  $("h-tgt-day").textContent=M0(c.tgt*8);
+  $("h-tgt-wk").textContent=M0(c.tgt*40);
+  $("h-tgt-mo").textContent=M0(c.tgt*c.billH);
+
+  /* verdict — benchmarked against the global low-bid floor, in USD */
+  const FLOOR=8, v=$("verdict"), loss=(c.min-FLOOR)*c.billH;
+  if(c.min<=FLOOR){
+    v.className="callout good";
+    v.innerHTML=`Your floor is <b>${M2(c.min)}/hr</b> — genuinely low costs. But check that <b>${S.eff}% billable efficiency</b> is honest before you trust it. Most people overestimate by 15 points, which quietly doubles the real floor.`;
+  }else{
+    v.className="callout warn";
+    v.innerHTML=`Your true floor is <b>${M2(c.min)}/hr</b>. Every hour sold at the ${usd(FLOOR)}/hr race-to-the-bottom rate costs you <b>${M2(c.min-FLOOR)}</b>. Across a ${n0(c.billH)}-hour month that is <b>${M0(loss)}</b> burned — <b>${M0(loss*12)}</b> a year${dual?`, or <b>${loc(loss*12)}</b>`:""}.`;
+  }
+
+  /* expense totals */
+  $("s-life").textContent=M2(c.life); $("s-biz").textContent=M2(c.biz);
+  if(dual){$("s-life-u").textContent=loc2(c.life);$("s-biz-u").textContent=loc2(c.biz);}
+  const secondary=v2=>dual?loc2(v2):"";
+  S.life.forEach((r,i)=>{const e=$("lifeu"+i);if(e)e.textContent=secondary(+r[1]||0);});
+  S.biz .forEach((r,i)=>{const e=$("bizu"+i); if(e)e.textContent=secondary(+r[1]||0);});
+
+  /* hours */
+  $("x-desk").textContent=n1(c.deskH)+" hrs/mo";
+  $("x-bill").textContent=n1(c.billH)+" hrs/mo";
+  $("bar-bill").style.width=Math.min(100,(+S.eff||0))+"%";
+  $("x-leak").innerHTML=`<b style="color:#d8e4f4">${n1(c.deskH-c.billH)} hours</b> a month vanish into admin, pitching and calls. They are real work — your rate has to carry them.`;
+
+  renderBench(c); renderWaterfall(c);
+
+  /* project */
+  S.phases.forEach((p,i)=>{
+    const b=(+p[1]||0)*(1+(+p[2]||0)/100);
+    const eb=$("phb"+i),eu=$("phu"+i);
+    if(eb)eb.textContent=n1(b); if(eu)eu.textContent=M0(b*c.tgt);
+  });
+  $("s-ph-h").textContent=n1(c.ph);$("s-ph-b").textContent=n1(c.pb);$("s-ph-u").textContent=M0(c.base);
+  S.mods.forEach((m,i)=>{
+    const a=c.base*(+m[1]||0)/100, eu=$("mu"+i), eb=$("mb"+i);
+    if(eu){eu.textContent=M0(a);eu.style.color=a<0?"var(--bad)":a>0?"#d8e4f4":"";}
+    if(eb)eb.textContent=dual?loc(a):"";
+  });
+  $("q-base").textContent=M0(c.base);
+  $("q-mod").textContent=M0(c.modAmt);
+  $("q-plat").textContent=M0(c.platFee);
+  $("q-total").textContent=M0(c.total);
+  $("q-total-loc").textContent=dual?loc(c.total):"";
+  $("q-dep").textContent=M0(c.total*.5);
+  const eff=c.total/Math.max(.1,c.pb);
+  $("q-eff").textContent=M2(eff);
+  $("q-sane").innerHTML=eff>=c.tgt?'<span class="pill g">above target</span>'
+    :eff>=c.min?'<span class="pill a">above floor</span>':'<span class="pill r">below floor</span>';
+  $("q-weeks").textContent=n1(c.pb/Math.max(1,c.billH/4.33))+" wk";
+  $("terms").innerHTML=TERMS.map(t=>`<li style="padding:4px 0 4px 16px;position:relative"><span style="position:absolute;left:0;color:var(--acc)">·</span>${t}</li>`).join("");
+
+  /* retainer */
+  const put=(p,o)=>{
+    $(p+"-th").textContent=n1(o.th)+" hrs";
+    $(p+"-nom").textContent=M2(o.nom);
+    $(p+"-true").textContent=M2(o.tru);
+    $(p+"-risk").textContent=M2(o.risk);
+    $(p+"-lock").textContent=M0(o.lock);
+    const g=$(p+"-gap");
+    g.textContent=(o.gap>=0?"+":"")+M2(o.gap);
+    g.style.color=o.gap>=0?"var(--ok)":"var(--bad)";
+  };
+  put("r",c.R); put("j",c.J);
+  $("r-should").textContent=M0(c.rShould);
+  const diff=c.rShould-(+S.r.fee||0);
+  $("r-diff").innerHTML=`<span style="color:${diff>0?"var(--bad)":"var(--ok)"}">${diff>0?"+":""}${M0(diff)}/mo</span>`;
+  $("r-cap").textContent=n1(c.rCap)+" hrs";
+  const rv=$("ret-verdict"), win=c.R.risk>=c.J.risk, both=Math.max(c.R.gap,c.J.gap)<0;
+  rv.className="callout "+(both?"warn":"good");
+  rv.innerHTML=(win
+    ?`<b>The retainer wins.</b> ${M2(c.R.risk)}/hr risk-adjusted vs ${M2(c.J.risk)}/hr on project work — and it locks in ${S.r.mo} months of income.`
+    :`<b>Project work wins.</b> ${M2(c.J.risk)}/hr risk-adjusted vs ${M2(c.R.risk)}/hr on the retainer. That retainer is buying your certainty at a discount you never agreed to.`)
+    +(both?` <b>Both fall below your ${M2(c.tgt)} target.</b> Renegotiate or walk.`:"");
+  $("rules").innerHTML=RULES.map(r=>`<li style="padding:5px 0 5px 16px;position:relative"><span style="position:absolute;left:0;color:var(--acc)">·</span>${r}</li>`).join("");
+
+  renderCard(c); renderScripts(c);
+  save();
+}
+
+/* ================= BINDINGS =================
+   money inputs are typed in the UI currency, stored in USD */
+const NUMF=[["i-days","days"],["i-hrs","hrs"],["i-off","off"],["i-eff","eff"],
+  ["i-payout","payout"],["i-tax","tax"],["i-plat","plat"],["i-buf","buf"]];
+const TEXTS=[["i-pname","pname"],["i-pclient","pclient"],["c-name","cname"],["c-spec","cspec"]];
+const MONEY=[["r-fee","r","fee"],["j-fee","j","fee"]];
+const PLAIN=[["r-hrs","r","hrs"],["r-un","r","un"],["r-mo","r","mo"],["r-creep","r","creep"],["r-delay","r","delay"],
+             ["j-hrs","j","hrs"],["j-un","j","un"],["j-mo","j","mo"],["j-creep","j","creep"],["j-delay","j","delay"]];
+
+function curOptions(){
+  return Object.keys(CUR).filter(k=>LITECUR.includes(k)).sort((a,b)=>a==="USD"?-1:b==="USD"?1:CUR[a].n.localeCompare(CUR[b].n))
+    .map(k=>`<option value="${k}">${k} — ${CUR[k].n}</option>`).join("");
+}
+function fill(){
+  const mul=uiMul(), dec=(CUR[uiCur()]||CUR.USD).d;
+  NUMF.forEach(([id,k])=>$(id).value=S[k]);
+  TEXTS.forEach(([id,k])=>$(id).value=S[k]||"");
+  PLAIN.forEach(([id,g,k])=>$(id).value=S[g][k]);
+  MONEY.forEach(([id,g,k])=>{const v=S[g][k]*mul;$(id).value=dec?+v.toFixed(dec):Math.round(v);});
+  $("i-lvl").value=S.lvl; $("i-field").value=S.field;
+  $("i-cur").value=S.cur; $("c-cur").value=S.cardCur;
+  $("c-credit").checked=S.credit!==false;
+  $("i-fx").value=+(+S.fx).toFixed(4);
+  $("i-col").value=S.col;
+}
+function bind(){
+  NUMF.forEach(([id,k])=>$(id).addEventListener("input",e=>{S[k]=+e.target.value||0;render();}));
+  TEXTS.forEach(([id,k])=>$(id).addEventListener("input",e=>{S[k]=e.target.value;render();}));
+  PLAIN.forEach(([id,g,k])=>$(id).addEventListener("input",e=>{S[g][k]=+e.target.value||0;render();}));
+  MONEY.forEach(([id,g,k])=>$(id).addEventListener("input",e=>{S[g][k]=(+e.target.value||0)/uiMul();render();}));
+  $("i-lvl").addEventListener("change",e=>{S.lvl=e.target.value;render();});
+  $("i-field").addEventListener("change",e=>{S.field=e.target.value;render();});
+
+  $("seg-mode").addEventListener("click",e=>{
+    const b=e.target.closest("button"); if(!b)return;
+    S.mode=b.dataset.m; save(); fill(); renderTables(); render();
+    toast(b.dataset.m==="usd"?"USD only — the safest default for cross-border clients"
+      :b.dataset.m==="local"?"Showing "+S.cur+" everywhere":"USD with "+S.cur+" alongside");
+  });
+  $("i-cur").addEventListener("change",e=>{
+    S.cur=e.target.value; S.fx=CUR[S.cur].r;
+    if(S.cardCur!=="USD")S.cardCur=S.cur;
+    save(); fill(); renderTables(); render();
+  });
+  $("i-fx").addEventListener("input",e=>{S.fx=+e.target.value||1;fill();renderTables();render();});
+  $("c-cur").addEventListener("change",e=>{S.cardCur=e.target.value;render();});
+  $("c-credit").addEventListener("change",e=>{S.credit=e.target.checked;render();});
+  $("i-col").addEventListener("change",e=>{
+    const lvl=+e.target.value; S.col=e.target.value;
+    if(lvl){ const m=COL[lvl];
+      S.life=BASE_LIFE.map(([n,v])=>[n,v*m]);
+      S.biz =BASE_BIZ .map(([n,v])=>[n,v*m]);
+      S.r.fee=Math.round(3200*m/COL[3]/50)*50;
+      S.j.fee=Math.round(4000*m/COL[3]/50)*50;
+      save(); fill(); renderTables(); render();
+      toast("Starting costs reset for that region — now edit them to your real numbers");
+    }
+  });
+}
+
+/* live FX (graceful offline failure) */
+async function fetchFX(){
+  const btn=$("btn-fx"); btn.textContent="…"; btn.disabled=true;
+  try{
+    const r=await fetch("https://open.er-api.com/v6/latest/USD",{cache:"no-store"});
+    const j=await r.json();
+    const v=j&&j.rates&&j.rates[S.cur];
+    if(!v)throw 0;
+    S.fx=v; save(); fill(); renderTables(); render();
+    toast("Live rate: 1 USD = "+(+v).toFixed(2)+" "+S.cur);
+  }catch(e){ toast("No connection — type today's rate manually"); }
+  btn.textContent="Update rate"; btn.disabled=false;
+}
+
+/* ================= TABS ================= */
+const TABS=[["p-rate","Rate calculator"]];
+$("tabs").innerHTML=TABS.map(([id,l],i)=>`<button class="tab${i?"":" on"}" data-t="${id}">${l}</button>`).join("");
+$("tabs").addEventListener("click",e=>{
+  const b=e.target.closest(".tab"); if(!b)return;
+  document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t===b));
+  document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("on",p.id===b.dataset.t));
+  window.scrollTo({top:0,behavior:"smooth"});
+});
+
+/* ================= IO ================= */
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),2200);}
+function doExport(){
+  const b=new Blob([JSON.stringify(S,null,2)],{type:"application/json"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(b);a.download="my-rates-2026.json";a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast("Saved to your downloads");
+}
+$("fileIn").addEventListener("change",e=>{
+  const f=e.target.files[0]; if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>{try{S=Object.assign(mkDef(),JSON.parse(r.result));save();fill();renderTables();render();toast("Imported");}
+    catch(x){toast("That file didn't parse");}};
+  r.readAsText(f); e.target.value="";
+});
+function doReset(){
+  if(!confirm("Reset everything back to the starting numbers?"))return;
+  try{localStorage.removeItem(KEY);}catch(e){}
+  S=detect();save();fill();renderTables();render();toast("Reset — currency re-detected");
+}
+function copyTerms(){navigator.clipboard.writeText(TERMS.map(t=>"• "+t.replace(/<[^>]+>/g,"")).join("\n")).then(()=>toast("Terms copied"),()=>toast("Copy blocked — select manually"));}
+function copyEmail(){navigator.clipboard.writeText($("email").textContent).then(()=>toast("Email copied"),()=>toast("Copy blocked — select manually"));}
+
+/* ================= ATTRIBUTION ================= */
+const BUILD="2026.1";
+const AUTHOR="MShifat";
+/* A stable per-install id. Not DRM — it just means every copy in the wild
+   carries a fingerprint, so a leaked screenshot can be traced to an install. */
+function licId(){
+  let v=null;
+  v=null;
+  if(!v){
+    v=("XXXXXXXX").replace(/X/g,()=>"ABCDEFGHJKMNPQRSTUVWXYZ23456789"[Math.floor(Math.random()*31)]);
+
+  }
+  return v;
+}
+function stampFooter(){
+  $("yr").textContent=new Date().getFullYear();
+  $("lic-id").textContent="free edition · build "+BUILD;
+}
+try{
+  console.log("%c Freelance Rate Calculator 2026 ",
+    "background:#38bdf8;color:#04202e;font-weight:700;padding:4px 8px;border-radius:4px");
+  console.log("%cBuilt by "+AUTHOR+". Single-user licence — not for resale or redistribution.\n"+
+    "Install id: "+licId()+"  ·  build "+BUILD,
+    "color:#8ea0bd");
+}catch(e){}
+
+/* ================= GO ================= */
+$("i-cur").innerHTML=curOptions();
+$("c-cur").innerHTML=curOptions();
+stampFooter();
+fill(); bind(); renderTables(); render();
+</script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a31dc721fcd20eed',t:'MTc4Nzg2MjAzNg=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
